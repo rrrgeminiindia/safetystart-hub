@@ -87,17 +87,6 @@ function LessonPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  async function downloadPdf() {
-    const path = data?.lesson?.pdf_url;
-    if (!path) return;
-    const { data: signed, error } = await supabase.storage.from("lesson-pdfs").createSignedUrl(path, 300);
-    if (error || !signed) {
-      toast.error("Could not open the PDF.");
-      return;
-    }
-    window.open(signed.signedUrl, "_blank", "noopener,noreferrer");
-  }
-
   const lesson = data?.lesson;
 
   return (
