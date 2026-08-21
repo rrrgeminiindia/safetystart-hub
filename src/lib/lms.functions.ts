@@ -65,3 +65,10 @@ export const reportSuccessfulLogin = createServerFn({ method: "POST" })
     const { clearFailedLogins } = await import("./lms.server");
     return clearFailedLogins(context.userId);
   });
+
+export const getAdminTestQuestions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { listTestQuestionsForAdmin } = await import("./lms.server");
+    return listTestQuestionsForAdmin(context.userId);
+  });

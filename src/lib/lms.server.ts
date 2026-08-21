@@ -314,3 +314,25 @@ export async function clearFailedLogins(userId: string) {
     .eq("id", userId);
   return { ok: true };
 }
+
+export async function listTestQuestionsForAdmin(adminUserId: string) {
+  const admin = await getAdmin();
+  const { data: roles } = await admin.from("user_roles").select("role").eq("user_id", adminUserId);
+  if (!(roles ?? []).some((r: { role: string }) => r.role === "admin")) throw new Error("Forbidden");
+  const { data, error } = await admin
+    .from("test_questions")
+    .select("id, test_id, question, option_a, option_b, option_c, option_d, correct_answer, created_at")
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as {
+    id: string;
+    test_id: string;
+    question: string;
+    option_a: string;
+    option_b: string;
+    option_c: string;
+    option_d: string;
+    correct_answer: string;
+    created_at: string;
+  }[];
+}
