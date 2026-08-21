@@ -21,6 +21,9 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WaitingApprovalRouteImport } from './routes/waiting-approval'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedEmployeeRouteRouteImport } from './routes/_authenticated/employee/route'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin/dashboard'
+import { Route as AuthenticatedAdminEmployeesRouteImport } from './routes/_authenticated/admin/employees'
+import { Route as AuthenticatedAdminModulesRouteImport } from './routes/_authenticated/admin/modules'
 import { Route as AuthenticatedEmployeeDashboardRouteImport } from './routes/_authenticated/employee/dashboard'
 import { Route as AuthenticatedEmployeeProgressRouteImport } from './routes/_authenticated/employee/progress'
 import { Route as AuthenticatedEmployeeLessonLessonIdRouteImport } from './routes/_authenticated/employee/lesson.$lessonId'
@@ -86,6 +89,24 @@ const AuthenticatedEmployeeRouteRoute =
     path: '/employee',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminEmployeesRoute =
+  AuthenticatedAdminEmployeesRouteImport.update({
+    id: '/employees',
+    path: '/employees',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminModulesRoute =
+  AuthenticatedAdminModulesRouteImport.update({
+    id: '/modules',
+    path: '/modules',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedEmployeeDashboardRoute =
   AuthenticatedEmployeeDashboardRouteImport.update({
     id: '/dashboard',
@@ -121,8 +142,11 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/employees': typeof AuthenticatedAdminEmployeesRoute
+  '/admin/modules': typeof AuthenticatedAdminModulesRoute
   '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
   '/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
@@ -138,8 +162,11 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/employees': typeof AuthenticatedAdminEmployeesRoute
+  '/admin/modules': typeof AuthenticatedAdminModulesRoute
   '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
   '/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
@@ -157,8 +184,11 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/employees': typeof AuthenticatedAdminEmployeesRoute
+  '/_authenticated/admin/modules': typeof AuthenticatedAdminModulesRoute
   '/_authenticated/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/_authenticated/employee/progress': typeof AuthenticatedEmployeeProgressRoute
   '/_authenticated/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
@@ -178,6 +208,9 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/admin/dashboard'
+    | '/admin/employees'
+    | '/admin/modules'
     | '/employee/dashboard'
     | '/employee/progress'
     | '/employee/lesson/$lessonId'
@@ -195,6 +228,9 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/admin/dashboard'
+    | '/admin/employees'
+    | '/admin/modules'
     | '/employee/dashboard'
     | '/employee/progress'
     | '/employee/lesson/$lessonId'
@@ -213,6 +249,9 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/_authenticated/admin'
     | '/_authenticated/employee'
+    | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/employees'
+    | '/_authenticated/admin/modules'
     | '/_authenticated/employee/dashboard'
     | '/_authenticated/employee/progress'
     | '/_authenticated/employee/lesson/$lessonId'
@@ -318,6 +357,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmployeeRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/dashboard': {
+      id: '/_authenticated/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/employees': {
+      id: '/_authenticated/admin/employees'
+      path: '/employees'
+      fullPath: '/admin/employees'
+      preLoaderRoute: typeof AuthenticatedAdminEmployeesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/modules': {
+      id: '/_authenticated/admin/modules'
+      path: '/modules'
+      fullPath: '/admin/modules'
+      preLoaderRoute: typeof AuthenticatedAdminModulesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/employee/dashboard': {
       id: '/_authenticated/employee/dashboard'
       path: '/dashboard'
@@ -349,6 +409,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminEmployeesRoute: typeof AuthenticatedAdminEmployeesRoute
+  AuthenticatedAdminModulesRoute: typeof AuthenticatedAdminModulesRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+    AuthenticatedAdminEmployeesRoute: AuthenticatedAdminEmployeesRoute,
+    AuthenticatedAdminModulesRoute: AuthenticatedAdminModulesRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
 interface AuthenticatedEmployeeRouteRouteChildren {
   AuthenticatedEmployeeDashboardRoute: typeof AuthenticatedEmployeeDashboardRoute
   AuthenticatedEmployeeProgressRoute: typeof AuthenticatedEmployeeProgressRoute
@@ -372,12 +450,12 @@ const AuthenticatedEmployeeRouteRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedEmployeeRouteRoute: typeof AuthenticatedEmployeeRouteRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedEmployeeRouteRoute: AuthenticatedEmployeeRouteRouteWithChildren,
 }
 

@@ -63,7 +63,7 @@ function AdminModules() {
   });
 
   const update = useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: { is_published?: boolean; title?: string; description?: string; order_number?: number } }) => {
       const { error } = await supabase.from("modules").update(patch).eq("id", id);
       if (error) throw new Error(error.message);
     },
