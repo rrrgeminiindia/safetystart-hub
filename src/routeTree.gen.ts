@@ -23,6 +23,8 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedEmployeeRouteRouteImport } from './routes/_authenticated/employee/route'
 import { Route as AuthenticatedEmployeeDashboardRouteImport } from './routes/_authenticated/employee/dashboard'
 import { Route as AuthenticatedEmployeeProgressRouteImport } from './routes/_authenticated/employee/progress'
+import { Route as AuthenticatedEmployeeLessonLessonIdRouteImport } from './routes/_authenticated/employee/lesson.$lessonId'
+import { Route as AuthenticatedEmployeeTestModuleIdRouteImport } from './routes/_authenticated/employee/test.$moduleId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +98,18 @@ const AuthenticatedEmployeeProgressRoute =
     path: '/progress',
     getParentRoute: () => AuthenticatedEmployeeRouteRoute,
   } as any)
+const AuthenticatedEmployeeLessonLessonIdRoute =
+  AuthenticatedEmployeeLessonLessonIdRouteImport.update({
+    id: '/lesson/$lessonId',
+    path: '/lesson/$lessonId',
+    getParentRoute: () => AuthenticatedEmployeeRouteRoute,
+  } as any)
+const AuthenticatedEmployeeTestModuleIdRoute =
+  AuthenticatedEmployeeTestModuleIdRouteImport.update({
+    id: '/test/$moduleId',
+    path: '/test/$moduleId',
+    getParentRoute: () => AuthenticatedEmployeeRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -111,6 +125,8 @@ export interface FileRoutesByFullPath {
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
   '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
+  '/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
+  '/employee/test/$moduleId': typeof AuthenticatedEmployeeTestModuleIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +142,8 @@ export interface FileRoutesByTo {
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
   '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
+  '/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
+  '/employee/test/$moduleId': typeof AuthenticatedEmployeeTestModuleIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +161,8 @@ export interface FileRoutesById {
   '/_authenticated/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
   '/_authenticated/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
   '/_authenticated/employee/progress': typeof AuthenticatedEmployeeProgressRoute
+  '/_authenticated/employee/lesson/$lessonId': typeof AuthenticatedEmployeeLessonLessonIdRoute
+  '/_authenticated/employee/test/$moduleId': typeof AuthenticatedEmployeeTestModuleIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,6 +180,8 @@ export interface FileRouteTypes {
     | '/employee'
     | '/employee/dashboard'
     | '/employee/progress'
+    | '/employee/lesson/$lessonId'
+    | '/employee/test/$moduleId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -175,6 +197,8 @@ export interface FileRouteTypes {
     | '/employee'
     | '/employee/dashboard'
     | '/employee/progress'
+    | '/employee/lesson/$lessonId'
+    | '/employee/test/$moduleId'
   id:
     | '__root__'
     | '/'
@@ -191,6 +215,8 @@ export interface FileRouteTypes {
     | '/_authenticated/employee'
     | '/_authenticated/employee/dashboard'
     | '/_authenticated/employee/progress'
+    | '/_authenticated/employee/lesson/$lessonId'
+    | '/_authenticated/employee/test/$moduleId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -306,18 +332,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmployeeProgressRouteImport
       parentRoute: typeof AuthenticatedEmployeeRouteRoute
     }
+    '/_authenticated/employee/lesson/$lessonId': {
+      id: '/_authenticated/employee/lesson/$lessonId'
+      path: '/lesson/$lessonId'
+      fullPath: '/employee/lesson/$lessonId'
+      preLoaderRoute: typeof AuthenticatedEmployeeLessonLessonIdRouteImport
+      parentRoute: typeof AuthenticatedEmployeeRouteRoute
+    }
+    '/_authenticated/employee/test/$moduleId': {
+      id: '/_authenticated/employee/test/$moduleId'
+      path: '/test/$moduleId'
+      fullPath: '/employee/test/$moduleId'
+      preLoaderRoute: typeof AuthenticatedEmployeeTestModuleIdRouteImport
+      parentRoute: typeof AuthenticatedEmployeeRouteRoute
+    }
   }
 }
 
 interface AuthenticatedEmployeeRouteRouteChildren {
   AuthenticatedEmployeeDashboardRoute: typeof AuthenticatedEmployeeDashboardRoute
   AuthenticatedEmployeeProgressRoute: typeof AuthenticatedEmployeeProgressRoute
+  AuthenticatedEmployeeLessonLessonIdRoute: typeof AuthenticatedEmployeeLessonLessonIdRoute
+  AuthenticatedEmployeeTestModuleIdRoute: typeof AuthenticatedEmployeeTestModuleIdRoute
 }
 
 const AuthenticatedEmployeeRouteRouteChildren: AuthenticatedEmployeeRouteRouteChildren =
   {
     AuthenticatedEmployeeDashboardRoute: AuthenticatedEmployeeDashboardRoute,
     AuthenticatedEmployeeProgressRoute: AuthenticatedEmployeeProgressRoute,
+    AuthenticatedEmployeeLessonLessonIdRoute:
+      AuthenticatedEmployeeLessonLessonIdRoute,
+    AuthenticatedEmployeeTestModuleIdRoute:
+      AuthenticatedEmployeeTestModuleIdRoute,
   }
 
 const AuthenticatedEmployeeRouteRouteWithChildren =

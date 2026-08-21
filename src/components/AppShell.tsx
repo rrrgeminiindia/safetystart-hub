@@ -31,7 +31,7 @@ export function AppShell({
 }: {
   children: ReactNode;
   title: string;
-  description?: string;
+  description?: string | undefined;
 }) {
   const { data: me } = useQuery(meQueryOptions);
   const navigate = useNavigate();

@@ -9,7 +9,7 @@ export function AuthCard({
   footer,
 }: {
   title: string;
-  description?: string;
+  description?: string | undefined;
   children: ReactNode;
   footer?: ReactNode;
 }) {
