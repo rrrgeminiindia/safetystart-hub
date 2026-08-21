@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/admin/questions")({
       { property: "og:description", content: "Answer employee questions about training modules." },
     ],
   }),
-  component: AdminQuestions;
+  component: AdminQuestions,
 });
 
 async function loadData() {
