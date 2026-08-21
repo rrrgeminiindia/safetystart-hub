@@ -52,7 +52,9 @@ function SignupPage() {
       password: parsed.data.password,
       options: {
         emailRedirectTo: `${window.location.origin}/login`,
+        data: { full_name: parsed.data.fullName },
       },
+
     });
     setBusy(false);
     if (error) {
