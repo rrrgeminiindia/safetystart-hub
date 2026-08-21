@@ -54,6 +54,12 @@ function WaitingApprovalPage() {
           Sign out
         </Button>
       </div>
+      <p className="text-center text-xs text-muted-foreground">
+        Setting this workspace up?{" "}
+        <a href="/claim-admin" className="font-medium text-primary underline-offset-4 hover:underline">
+          Claim admin access
+        </a>
+      </p>
     </AuthCard>
   );
 }
