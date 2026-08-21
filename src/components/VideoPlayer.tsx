@@ -1,5 +1,5 @@
 import { ExternalLink, VideoOff } from "lucide-react";
-import type { VideoProvider } from "@/lib/lms";
+import { toYouTubeEmbed, type VideoProvider } from "@/lib/lms";
 
 type Props = {
   provider: VideoProvider;
@@ -11,6 +11,19 @@ type Props = {
 export function VideoPlayer({ provider, videoUrl, embedUrl, title }: Props) {
   const embed = embedUrl?.trim() || null;
   const direct = videoUrl?.trim() || null;
+
+  const youtube = toYouTubeEmbed(embed ?? "") ?? toYouTubeEmbed(direct ?? "");
+  if (youtube) {
+    return (
+      <iframe
+        title={title}
+        src={youtube}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        className="aspect-video w-full rounded-lg border bg-black"
+      />
+    );
+  }
 
   if (provider === "mp4" && direct) {
     return (
