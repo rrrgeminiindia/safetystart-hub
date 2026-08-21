@@ -20,6 +20,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WaitingApprovalRouteImport } from './routes/waiting-approval'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedClaimAdminRouteImport } from './routes/_authenticated/claim-admin'
 import { Route as AuthenticatedEmployeeRouteRouteImport } from './routes/_authenticated/employee/route'
 import { Route as AuthenticatedAdminAllowlistRouteImport } from './routes/_authenticated/admin/allowlist'
 import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin/announcements'
@@ -88,6 +89,11 @@ const WaitingApprovalRoute = WaitingApprovalRouteImport.update({
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedClaimAdminRoute = AuthenticatedClaimAdminRouteImport.update({
+  id: '/claim-admin',
+  path: '/claim-admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedEmployeeRouteRoute =
@@ -192,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/waiting-approval': typeof WaitingApprovalRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/claim-admin': typeof AuthenticatedClaimAdminRoute
   '/admin/allowlist': typeof AuthenticatedAdminAllowlistRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByTo {
   '/waiting-approval': typeof WaitingApprovalRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/claim-admin': typeof AuthenticatedClaimAdminRoute
   '/admin/allowlist': typeof AuthenticatedAdminAllowlistRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
@@ -248,6 +256,7 @@ export interface FileRoutesById {
   '/waiting-approval': typeof WaitingApprovalRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/_authenticated/claim-admin': typeof AuthenticatedClaimAdminRoute
   '/_authenticated/admin/allowlist': typeof AuthenticatedAdminAllowlistRoute
   '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/claim-admin'
     | '/admin/allowlist'
     | '/admin/announcements'
     | '/admin/dashboard'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/claim-admin'
     | '/admin/allowlist'
     | '/admin/announcements'
     | '/admin/dashboard'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/_authenticated/admin'
     | '/_authenticated/employee'
+    | '/_authenticated/claim-admin'
     | '/_authenticated/admin/allowlist'
     | '/_authenticated/admin/announcements'
     | '/_authenticated/admin/dashboard'
@@ -438,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/claim-admin': {
+      id: '/_authenticated/claim-admin'
+      path: '/claim-admin'
+      fullPath: '/claim-admin'
+      preLoaderRoute: typeof AuthenticatedClaimAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/employee': {
@@ -605,11 +624,13 @@ const AuthenticatedEmployeeRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedEmployeeRouteRoute: typeof AuthenticatedEmployeeRouteRouteWithChildren
+  AuthenticatedClaimAdminRoute: typeof AuthenticatedClaimAdminRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedEmployeeRouteRoute: AuthenticatedEmployeeRouteRouteWithChildren,
+  AuthenticatedClaimAdminRoute: AuthenticatedClaimAdminRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
