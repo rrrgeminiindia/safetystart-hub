@@ -30,8 +30,10 @@ export const Route = createFileRoute("/signup")({
 });
 
 function SignupPage() {
+  const [form, setForm] = useState({ fullName: "", email: "", password: "" });
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+
 
   function set(key: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
