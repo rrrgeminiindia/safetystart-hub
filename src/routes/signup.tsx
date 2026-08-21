@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 const schema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name").max(120),
   email: z.string().trim().email("Enter a valid email").max(255),
-  department: z.string().trim().max(120).optional(),
   password: z.string().min(8, "Use at least 8 characters").max(72),
 });
 
@@ -31,7 +30,6 @@ export const Route = createFileRoute("/signup")({
 });
 
 function SignupPage() {
-  const [form, setForm] = useState({ fullName: "", email: "", department: "", password: "" });
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -52,7 +50,6 @@ function SignupPage() {
       password: parsed.data.password,
       options: {
         emailRedirectTo: `${window.location.origin}/login`,
-        data: { full_name: parsed.data.fullName, department: parsed.data.department ?? "" },
       },
     });
     setBusy(false);
@@ -112,8 +109,6 @@ function SignupPage() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="department">Department (optional)</Label>
-          <Input id="department" value={form.department} onChange={(e) => set("department", e.target.value)} />
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>

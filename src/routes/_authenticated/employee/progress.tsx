@@ -24,7 +24,7 @@ async function loadProgress() {
   const uid = userData.user?.id ?? "";
 
   const [modulesRes, testsRes, attemptsRes, modProgRes, completionRes] = await Promise.all([
-    supabase.from("modules").select("id, title, order_index").eq("is_published", true).order("order_index"),
+    supabase.from("modules").select("id, title, order_number").eq("is_published", true).order("order_number"),
     supabase.from("tests").select("id, module_id, title").eq("is_published", true),
     supabase
       .from("test_attempts")
