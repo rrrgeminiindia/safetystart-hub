@@ -21,6 +21,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WaitingApprovalRouteImport } from './routes/waiting-approval'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedEmployeeRouteRouteImport } from './routes/_authenticated/employee/route'
+import { Route as AuthenticatedEmployeeDashboardRouteImport } from './routes/_authenticated/employee/dashboard'
+import { Route as AuthenticatedEmployeeProgressRouteImport } from './routes/_authenticated/employee/progress'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +84,18 @@ const AuthenticatedEmployeeRouteRoute =
     path: '/employee',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedEmployeeDashboardRoute =
+  AuthenticatedEmployeeDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedEmployeeRouteRoute,
+  } as any)
+const AuthenticatedEmployeeProgressRoute =
+  AuthenticatedEmployeeProgressRouteImport.update({
+    id: '/progress',
+    path: '/progress',
+    getParentRoute: () => AuthenticatedEmployeeRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,7 +108,9 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
   '/admin': typeof AuthenticatedAdminRouteRoute
-  '/employee': typeof AuthenticatedEmployeeRouteRoute
+  '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
+  '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,7 +123,9 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
   '/admin': typeof AuthenticatedAdminRouteRoute
-  '/employee': typeof AuthenticatedEmployeeRouteRoute
+  '/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
+  '/employee/progress': typeof AuthenticatedEmployeeProgressRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -122,7 +140,9 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/waiting-approval': typeof WaitingApprovalRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
-  '/_authenticated/employee': typeof AuthenticatedEmployeeRouteRoute
+  '/_authenticated/employee': typeof AuthenticatedEmployeeRouteRouteWithChildren
+  '/_authenticated/employee/dashboard': typeof AuthenticatedEmployeeDashboardRoute
+  '/_authenticated/employee/progress': typeof AuthenticatedEmployeeProgressRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -138,6 +158,8 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/employee/dashboard'
+    | '/employee/progress'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -151,6 +173,8 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/admin'
     | '/employee'
+    | '/employee/dashboard'
+    | '/employee/progress'
   id:
     | '__root__'
     | '/'
@@ -165,6 +189,8 @@ export interface FileRouteTypes {
     | '/waiting-approval'
     | '/_authenticated/admin'
     | '/_authenticated/employee'
+    | '/_authenticated/employee/dashboard'
+    | '/_authenticated/employee/progress'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -266,17 +292,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmployeeRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/employee/dashboard': {
+      id: '/_authenticated/employee/dashboard'
+      path: '/dashboard'
+      fullPath: '/employee/dashboard'
+      preLoaderRoute: typeof AuthenticatedEmployeeDashboardRouteImport
+      parentRoute: typeof AuthenticatedEmployeeRouteRoute
+    }
+    '/_authenticated/employee/progress': {
+      id: '/_authenticated/employee/progress'
+      path: '/progress'
+      fullPath: '/employee/progress'
+      preLoaderRoute: typeof AuthenticatedEmployeeProgressRouteImport
+      parentRoute: typeof AuthenticatedEmployeeRouteRoute
+    }
   }
 }
 
+interface AuthenticatedEmployeeRouteRouteChildren {
+  AuthenticatedEmployeeDashboardRoute: typeof AuthenticatedEmployeeDashboardRoute
+  AuthenticatedEmployeeProgressRoute: typeof AuthenticatedEmployeeProgressRoute
+}
+
+const AuthenticatedEmployeeRouteRouteChildren: AuthenticatedEmployeeRouteRouteChildren =
+  {
+    AuthenticatedEmployeeDashboardRoute: AuthenticatedEmployeeDashboardRoute,
+    AuthenticatedEmployeeProgressRoute: AuthenticatedEmployeeProgressRoute,
+  }
+
+const AuthenticatedEmployeeRouteRouteWithChildren =
+  AuthenticatedEmployeeRouteRoute._addFileChildren(
+    AuthenticatedEmployeeRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
-  AuthenticatedEmployeeRouteRoute: typeof AuthenticatedEmployeeRouteRoute
+  AuthenticatedEmployeeRouteRoute: typeof AuthenticatedEmployeeRouteRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
-  AuthenticatedEmployeeRouteRoute: AuthenticatedEmployeeRouteRoute,
+  AuthenticatedEmployeeRouteRoute: AuthenticatedEmployeeRouteRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
