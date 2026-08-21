@@ -17,6 +17,7 @@ const ADMIN_NAV = [
   { to: "/admin/reports", label: "Reports" },
   { to: "/admin/questions", label: "Questions" },
   { to: "/admin/announcements", label: "Announcements" },
+  { to: "/admin/allowlist", label: "Admins" },
 ] as const;
 
 const EMPLOYEE_NAV = [
