@@ -25,13 +25,10 @@ export const Route = createFileRoute("/_authenticated/admin/tests")({
 });
 
 async function loadData() {
-  const [{ data: modules }, { data: tests }, { data: questions }] = await Promise.all([
+  const [{ data: modules }, { data: tests }, questions] = await Promise.all([
     supabase.from("modules").select("id, title, order_number").order("order_number"),
     supabase.from("tests").select("id, module_id, title, pass_score, randomize_questions, is_published"),
-    supabase
-      .from("test_questions")
-      .select("id, test_id, question, option_a, option_b, option_c, option_d, correct_answer, created_at")
-      .order("created_at"),
+    getAdminTestQuestions(),
   ]);
   return { modules: modules ?? [], tests: tests ?? [], questions: questions ?? [] };
 }
