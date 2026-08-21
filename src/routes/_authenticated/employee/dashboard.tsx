@@ -27,11 +27,11 @@ async function loadCourse() {
 
   const [modulesRes, lessonsRes, testsRes, settingsRes, annRes, lessonProgRes, modProgRes, attemptsRes] =
     await Promise.all([
-      supabase.from("modules").select("id, title, description, order_index").eq("is_published", true).order("order_index"),
-      supabase.from("lessons").select("id, module_id, title, order_index, pdf_path").eq("is_published", true).order("order_index"),
+      supabase.from("modules").select("id, title, description, order_number").eq("is_published", true).order("order_number"),
+      supabase.from("lessons").select("id, module_id, title, order_number, pdf_url").eq("is_published", true).order("order_number"),
       supabase.from("tests").select("id, module_id, title, pass_score").eq("is_published", true),
-      supabase.from("course_settings").select("course_title, course_description, training_deadline_date").limit(1).maybeSingle(),
-      supabase.from("announcements").select("id, title, body, created_at").eq("is_published", true).order("created_at", { ascending: false }).limit(3),
+      supabase.from("course_settings").select("course_title, description, training_deadline_date").limit(1).maybeSingle(),
+      supabase.from("announcements").select("id, title, message, created_at").order("created_at", { ascending: false }).limit(3),
       supabase.from("lesson_progress").select("lesson_id, completed").eq("employee_id", uid),
       supabase.from("module_progress").select("module_id, is_passed").eq("employee_id", uid),
       supabase.from("test_attempts").select("test_id, score, passed").eq("employee_id", uid),
@@ -72,7 +72,7 @@ function EmployeeDashboard() {
   return (
     <AppShell
       title={data?.settings?.course_title ?? "Safety and Precautions"}
-      description={data?.settings?.course_description ?? "Complete every lesson and pass each module test."}
+      description={data?.settings?.description ?? "Complete every lesson and pass each module test."}
     >
       <div className="grid gap-6">
         <Card>
@@ -100,10 +100,10 @@ function EmployeeDashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {data!.announcements.map((a) => (
+              {(data?.announcements ?? []).map((a) => (
                 <div key={a.id} className="rounded-md border bg-muted/30 p-3">
                   <p className="text-sm font-medium text-foreground">{a.title}</p>
-                  <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{a.body}</p>
+                  <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{a.message}</p>
                 </div>
               ))}
             </CardContent>
@@ -151,7 +151,7 @@ function EmployeeDashboard() {
                         <PlayCircle className="h-4 w-4 shrink-0 text-muted-foreground" />
                       )}
                       <span className="min-w-0 flex-1 truncate text-sm text-foreground">{lesson.title}</span>
-                      {lesson.pdf_path ? <FileText className="h-4 w-4 text-muted-foreground" /> : null}
+                      {lesson.pdf_url ? <FileText className="h-4 w-4 text-muted-foreground" /> : null}
                       {unlocked ? (
                         <Button asChild size="sm" variant="ghost">
                           <Link to="/employee/lesson/$lessonId" params={{ lessonId: lesson.id }}>
@@ -176,11 +176,15 @@ function EmployeeDashboard() {
                     <div className="ml-auto">
                       {passed ? (
                         <Badge className="border-success/30 bg-success/15 text-success">Completed</Badge>
-                      ) : (
-                        <Button asChild size="sm" disabled={!unlocked || !allLessonsDone}>
+                      ) : unlocked && allLessonsDone ? (
+                        <Button asChild size="sm">
                           <Link to="/employee/test/$moduleId" params={{ moduleId: mod.id }}>
-                            {allLessonsDone ? "Take test" : "Finish lessons first"}
+                            Take test
                           </Link>
+                        </Button>
+                      ) : (
+                        <Button size="sm" disabled>
+                          {unlocked ? "Finish lessons first" : "Locked"}
                         </Button>
                       )}
                     </div>
