@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -56,9 +56,9 @@ function WaitingApprovalPage() {
       </div>
       <p className="text-center text-xs text-muted-foreground">
         Setting this workspace up?{" "}
-        <a href="/claim-admin" className="font-medium text-primary underline-offset-4 hover:underline">
+        <Link to="/claim-admin" className="font-medium text-primary underline-offset-4 hover:underline">
           Claim admin access
-        </a>
+        </Link>
       </p>
     </AuthCard>
   );
