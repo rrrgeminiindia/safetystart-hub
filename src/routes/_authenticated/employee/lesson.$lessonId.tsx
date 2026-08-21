@@ -1,12 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, CheckCircle2, FileDown } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { markLessonComplete } from "@/lib/lms.functions";
 import { AppShell } from "@/components/AppShell";
 import { VideoPlayer } from "@/components/VideoPlayer";
+import { LessonResources } from "@/components/LessonResources";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -86,17 +87,6 @@ function LessonPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  async function downloadPdf() {
-    const path = data?.lesson?.pdf_url;
-    if (!path) return;
-    const { data: signed, error } = await supabase.storage.from("lesson-pdfs").createSignedUrl(path, 300);
-    if (error || !signed) {
-      toast.error("Could not open the PDF.");
-      return;
-    }
-    window.open(signed.signedUrl, "_blank", "noopener,noreferrer");
-  }
-
   const lesson = data?.lesson;
 
   return (
@@ -131,12 +121,9 @@ function LessonPage() {
             </Card>
           ) : null}
 
+          <LessonResources lessonId={lesson.id} legacyPdfPath={lesson.pdf_url} />
+
           <div className="flex flex-wrap items-center gap-3">
-            {lesson.pdf_url ? (
-              <Button variant="outline" onClick={downloadPdf}>
-                <FileDown className="mr-1.5 h-4 w-4" /> Download PDF
-              </Button>
-            ) : null}
             {data?.completed ? (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-success">
                 <CheckCircle2 className="h-4 w-4" /> Completed

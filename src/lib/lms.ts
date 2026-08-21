@@ -12,6 +12,63 @@ export const VIDEO_PROVIDERS: { value: VideoProvider; label: string }[] = [
 export const PASS_SCORE = 75;
 export const MAX_FAILED_ATTEMPTS = 3;
 
+export const MAX_RESOURCE_BYTES = 20 * 1024 * 1024;
+
+export const RESOURCE_ACCEPT = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "text/plain",
+  "text/csv",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+].join(",");
+
+export function formatFileSize(bytes?: number | null) {
+  if (!bytes || bytes <= 0) return "—";
+  const units = ["B", "KB", "MB", "GB"];
+  let value = bytes;
+  let i = 0;
+  while (value >= 1024 && i < units.length - 1) {
+    value /= 1024;
+    i += 1;
+  }
+  return `${value >= 10 || i === 0 ? Math.round(value) : value.toFixed(1)} ${units[i]}`;
+}
+
+/** Normalises any YouTube link (watch, youtu.be, shorts, embed) into an embed URL. */
+export function toYouTubeEmbed(input: string): string | null {
+  const raw = input.trim();
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.replace(/^www\./, "");
+  let id: string | null = null;
+
+  if (host === "youtu.be") {
+    id = url.pathname.split("/").filter(Boolean)[0] ?? null;
+  } else if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "v" || parts[0] === "live") {
+      id = parts[1] ?? null;
+    } else {
+      id = url.searchParams.get("v");
+    }
+  }
+
+  if (!id || !/^[\w-]{6,}$/.test(id)) return null;
+  return `https://www.youtube.com/embed/${id}`;
+}
+
 export const STATUS_LABEL: Record<AccountStatus, string> = {
   pending: "Pending",
   active: "Active",
