@@ -121,12 +121,9 @@ function LessonPage() {
             </Card>
           ) : null}
 
+          <LessonResources lessonId={lesson.id} legacyPdfPath={lesson.pdf_url} />
+
           <div className="flex flex-wrap items-center gap-3">
-            {lesson.pdf_url ? (
-              <Button variant="outline" onClick={downloadPdf}>
-                <FileDown className="mr-1.5 h-4 w-4" /> Download PDF
-              </Button>
-            ) : null}
             {data?.completed ? (
               <span className="inline-flex items-center gap-2 text-sm font-medium text-success">
                 <CheckCircle2 className="h-4 w-4" /> Completed
